@@ -1,6 +1,39 @@
 @GerenciadorTarefasApi_HostAddress = http://localhost:5039
 
-GET {{GerenciadorTarefasApi_HostAddress}}/weatherforecast/
+### 1. Listar todas as tarefas
+GET {{GerenciadorTarefasApi_HostAddress}}/api/tarefas
 Accept: application/json
 
-###
+### 2. Criar uma nova tarefa
+POST {{GerenciadorTarefasApi_HostAddress}}/api/tarefas
+Content-Type: application/json
+
+{
+  "titulo": "Tarefa 1",
+  "descricao": "Fazer alguma coisa"
+}
+
+### 3. Consultar tarefa por ID
+GET {{GerenciadorTarefasApi_HostAddress}}/api/tarefas/1
+Accept: application/json
+
+### 4. Atualizar uma tarefa completa (Status: 0 = Pendente, 1 = EmAndamento, 2 = Concluida)
+PUT {{GerenciadorTarefasApi_HostAddress}}/api/tarefas/1
+Content-Type: application/json
+
+{
+  "titulo": "Tarefa 2",
+  "descricao": "Fazer outra coisa",
+  "status": 1
+}
+
+### 5. Alterar apenas o status da tarefa
+PATCH {{GerenciadorTarefasApi_HostAddress}}/api/tarefas/1/status
+Content-Type: application/json
+
+{
+  "status": 2
+}
+
+### 6. Excluir uma tarefa
+DELETE {{GerenciadorTarefasApi_HostAddress}}/api/tarefas/1
