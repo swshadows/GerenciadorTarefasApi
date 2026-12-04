@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="GerenciadorTarefasApi.Tests/GerenciadorTarefasApi.Tests.csproj" Id="afbf5472-8769-4e0c-8688-076838080236" />
   <Project Path="GerenciadorTarefasApi/GerenciadorTarefasApi.csproj" />
 </Solution>
