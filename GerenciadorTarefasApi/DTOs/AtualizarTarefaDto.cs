@@ -13,6 +13,7 @@ namespace GerenciadorTarefasApi.DTOs
         public string? Descricao { get; set; }
 
         [Required(ErrorMessage = "O status é obrigatório")]
+        [EnumDataType(typeof(StatusTarefa), ErrorMessage = "Status inválido. Use: 0 (Pendente), 1 (EmAndamento) ou 2 (Concluida).")]
         public StatusTarefa Status { get; set; }
     }
 }
