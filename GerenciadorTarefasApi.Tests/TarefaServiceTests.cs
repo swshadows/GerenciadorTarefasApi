@@ -81,9 +81,35 @@ namespace GerenciadorTarefasApi.Tests
             await _service.CriarAsync(new CriarTarefaDto { Titulo = "Task 1" });
             await _service.CriarAsync(new CriarTarefaDto { Titulo = "Task 2" });
 
-            var lista = await _service.ListarTodasAsync();
+            var lista = await _service.ListarTodasAsync(null, 1, 10);
 
             Assert.Equal(2, lista.Count());
+        }
+
+        [Fact]
+        public async Task ListarTodasAsync_DeveFiltrarPorStatus_QuandoStatusInformado()
+        {
+            await _service.CriarAsync(new CriarTarefaDto { Titulo = "Pending task" });
+            var t2 = await _service.CriarAsync(new CriarTarefaDto { Titulo = "Done task" });
+            await _service.AtualizarStatusAsync(t2.Id, StatusTarefa.Concluida);
+
+            var resultado = await _service.ListarTodasAsync(StatusTarefa.Concluida, 1, 10);
+
+            Assert.Single(resultado);
+            Assert.Equal("Done task", resultado.First().Titulo);
+        }
+
+        [Fact]
+        public async Task ListarTodasAsync_DevePaginarResultadosCorretamente()
+        {
+            await _service.CriarAsync(new CriarTarefaDto { Titulo = "Task 1" });
+            await _service.CriarAsync(new CriarTarefaDto { Titulo = "Task 2" });
+            await _service.CriarAsync(new CriarTarefaDto { Titulo = "Task 3" });
+
+            var pagina2 = await _service.ListarTodasAsync(null, 2, 2);
+
+            Assert.Single(pagina2);
+            Assert.Equal("Task 3", pagina2.First().Titulo);
         }
 
         [Fact]
