@@ -13,9 +13,16 @@ namespace GerenciadorTarefasApi.Services
             _context = context;
         }
 
-        public async Task<IEnumerable<Tarefa>> ListarTodasAsync()
+        public async Task<IEnumerable<Tarefa>> ListarTodasAsync(StatusTarefa? status, int page = 1, int pageSize = 10)
         {
-            return await _context.Tarefas.ToListAsync();
+            var query = _context.Tarefas.AsQueryable();
+            if (status.HasValue)
+            {
+                query = query.Where(t => t.Status == status.Value);
+            }
+
+
+            return await query.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
         }
 
         public async Task<Tarefa?> BuscarPorIdAsync(int id)

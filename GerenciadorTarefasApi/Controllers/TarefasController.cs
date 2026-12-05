@@ -16,9 +16,13 @@ namespace GerenciadorTarefasApi.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Tarefa>>> ListarTodas()
+        public async Task<ActionResult<IEnumerable<Tarefa>>> ListarTodas(
+            [FromQuery] StatusTarefa? status,
+            [FromQuery] int page = 1,
+            [FromQuery] int pageSize = 10
+            )
         {
-            var tarefas = await _tarefaService.ListarTodasAsync();
+            var tarefas = await _tarefaService.ListarTodasAsync(status, page, pageSize);
             return Ok(tarefas);
         }
 

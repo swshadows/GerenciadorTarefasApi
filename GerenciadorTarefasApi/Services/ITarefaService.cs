@@ -5,7 +5,7 @@ namespace GerenciadorTarefasApi.Services
 {
     public interface ITarefaService
     {
-        Task<IEnumerable<Tarefa>> ListarTodasAsync();
+        Task<IEnumerable<Tarefa>> ListarTodasAsync(StatusTarefa? status, int page = 1, int pageSize = 10);
         Task<Tarefa?> BuscarPorIdAsync(int id);
         Task<Tarefa> CriarAsync(CriarTarefaDto dto);
         Task<Tarefa?> AtualizarAsync(int id, AtualizarTarefaDto dto);
