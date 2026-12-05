@@ -1,4 +1,4 @@
-﻿# Gerenciador de Tarefas API
+# Gerenciador de Tarefas API
 
 API REST desenvolvida em C# e .NET para o gerenciamento completo de tarefas (CRUD), utilizando Entity Framework Core com persistência em banco de dados local SQLite.
 
@@ -18,7 +18,10 @@ API REST desenvolvida em C# e .NET para o gerenciamento completo de tarefas (CRU
 ## Como Executar o Projeto
 
 ### Pré-requisitos
-- [.NET SDK 10.0 ou superior](https://microsoft.com) instalado.
+- [.NET SDK 10.0](https://dotnet.microsoft.com/en-us/download) instalado.
+
+ou 
+
 - Visual Studio 2022/2026 ou VS Code.
 
 ou
@@ -35,6 +38,10 @@ ou
 
 ### Opção 1: Via terminal
 
+1. Instale o dotnet-ef
+   ```bash
+   dotnet tool install --global dotnet-ef
+   ```
 
 2. Restaure as dependências do projeto:
    ```bash
@@ -54,7 +61,18 @@ ou
 5. Acesse a documentação interativa do **Swagger** no navegador:
    - `http://localhost:5039/swagger` (ou `https://localhost:7285/swagger`)
 
-### Opção 2: Via Docker
+### Opção 2: Via Visual Studio
+
+1. Abra o arquivo de solução **`GerenciadorTarefasApi.slnx`** no Visual Studio.
+2. Certifique-se de que **`GerenciadorTarefasApi`** está definido como o projeto de inicialização.
+3. Abra o **Console do Gerenciador de Pacotes** (*Ferramentas > Gerenciador de Pacotes do NuGet > Console do Gerenciador de Pacotes*) e crie o banco de dados local:
+   ```powershell
+   Update-Database
+   ```
+4. Pressione **F5** (ou clique no botão **Iniciar / https** na barra superior). O navegador abrirá automaticamente na interface do **Swagger**.
+
+
+### Opção 3: Via Docker
 
 1. Rode o comando para construir a imagem:
    ```bash
@@ -82,7 +100,7 @@ dotnet test
 
 | Método | Rota | Descrição |
 | :--- | :--- | :--- |
-| `GET` | `/api/tarefas` | Lista todas as tarefas cadastradas |
+| `GET` | `/api/tarefas` | Lista tarefas com suporte a filtro opcional (`?status=0`) e paginação (`?page=1&pageSize=10`) |
 | `GET` | `/api/tarefas/{id}` | Consulta uma tarefa específica pelo ID |
 | `POST` | `/api/tarefas` | Cria uma nova tarefa (status inicial: `Pendente`) |
 | `PUT` | `/api/tarefas/{id}` | Atualiza título, descrição e status de uma tarefa |
@@ -122,12 +140,13 @@ dotnet test
 - **Endpoint dedicado (`PATCH`) para Status:** Além da edição completa via `PUT`, foi disponibilizado um endpoint `PATCH /api/tarefas/{id}/status` para atender especificamente à alteração rápida de status sem exigir o reenvio de todos os campos da tarefa.
 - **SQLite com Migrations:** Escolha alinhada ao requisito de banco local leve, garantindo portabilidade e rastreabilidade da estrutura das tabelas via código.
 - **Testes Unitários com SQLite In-Memory:** Os testes do `TarefaService` utilizam bancos efêmeros em memória RAM (`DataSource=:memory:`), assegurando isolamento total entre cada caso de teste sem depender do arquivo físico de desenvolvimento.
+- **Paginação e Filtro no Banco de Dados (`IQueryable`):** O endpoint de listagem utiliza `IQueryable` com `Skip` e `Take`, garantindo que o filtro por status e o fatiamento de páginas sejam executados diretamente na consulta SQL no SQLite, evitando carregar registros desnecessários em memória.
 
 ---
 
 ## Melhorias Futuras
 
-- [ ] Adicionar paginação (`page`, `pageSize`) e filtro por `Status` no endpoint `GET /api/tarefas`.
+- [x] Adicionar paginação (`page`, `pageSize`) e filtro por `Status` no endpoint `GET /api/tarefas`.
 - [ ] Implementar Middleware centralizado para padronizar respostas de erro inesperados.
 - [ ] Integrar ferramentas para monitoramento em produção.
 - [x] Adicionar `Dockerfile` e `docker-compose.yml` para facilitar a implantação em qualquer ambiente.
